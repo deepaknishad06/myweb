@@ -1,35 +1,31 @@
 # Vercel deployment
 
-## 1. Prepare the project
+## Deploy the frontend
 
-1. Review the supplied portfolio copy, project links and development notes in `lib/brand-config.ts` and `lib/content.ts`.
-2. Confirm `deepaknishad.com` is connected and matches `app/layout.tsx`, `app/sitemap.ts` and `app/robots.ts`.
-3. Confirm the email, phone and WhatsApp links in `lib/brand-config.ts`.
-4. Run `npm run typecheck`, `npm run lint`, `npm test` and `npm run build`.
+The Vercel project must use the Vite frontend in `client/`, not the repository root. The root scripts build both the frontend and API and are intended for local development and checks.
 
-## 2. Configure Vercel
+1. Import the repository in Vercel.
+2. In **Project Settings → Build and Deployment**, set:
+   - **Root Directory:** `client`
+   - **Framework Preset:** `Vite`
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Install Command:** `npm install`
+3. Set `VITE_API_BASE_URL` to the public URL of the deployed Express API. Leave it unset only if the frontend should use same-origin `/api` requests.
+4. Deploy the production branch. For pull requests, connect the Git repository and Vercel will create a Preview Deployment for each PR.
 
-1. Push the project to GitHub, GitLab or Bitbucket.
-2. Import it from the Vercel dashboard. The Next.js framework preset and default build command (`next build`) are detected automatically.
-3. Add production environment variables from `.env.example`:
-   - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`
-   - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`
-   - `ANTHROPIC_API_KEY` (optional; enables the AI assistant)
-4. Configure the Resend sender domain and verify a contact-form delivery in the production deployment.
-5. Add and verify the production domain in Vercel, then redeploy.
+Vercel installs dependencies from `client/package-lock.json`. Do not use the repository-root `npm run build` as the Vercel build command; it invokes both package builds and will not install the frontend's dependencies when the project root is configured incorrectly.
 
-The contact and assistant APIs fail closed in production if Upstash rate-limit credentials are absent. Email and assistant functionality return explicit configuration errors until their provider credentials are present.
+`client/vercel.json` configures SPA route fallback and security headers. Adjust its Content Security Policy `connect-src` to allow the exact API hostname used by `VITE_API_BASE_URL`.
 
-## 3. Verify after deploy
+## Deploy the API
 
-- `/`, `/work`, `/work/whatsapp-bulk-messaging-saas`, `/services/full-stack-web-development`, `/blog`, `/contact`, `/privacy` and `/terms`.
-- Generated `/sitemap.xml`, `/robots.txt` and `/opengraph-image`.
-- Contact form invalid input, successful delivery, missing provider setup and rate-limit response.
-- Assistant streaming and missing-key behavior.
-- Dark and light themes, mobile navigation, keyboard focus and reduced-motion mode.
-- Content Security Policy and other security headers.
-- Lighthouse and the performance checklist in `PERFORMANCE.md`.
+Deploy `server/` separately to Render, Railway, or another Node.js host:
 
-## 4. Optional production services
+1. Set the service root directory to `server`.
+2. Build with `npm install && npm run build`; start with `npm start`.
+3. Set `MONGODB_URI`, `CLIENT_ORIGIN`, `JWT_SECRET`, admin credentials, and any SMTP settings in the host's secret manager. Set `CLIENT_ORIGIN` to the deployed frontend origin.
+4. Run `npm run seed` and `npm run create-admin` after deployment if needed.
+5. Verify `GET /api/health`, contact submission, sign-in, project editing, and message review.
 
-The portfolio content comes from typed local data in `lib/content.ts`; no CMS account is required to deploy. Add a CMS only if live editorial updates are needed. Add Sentry only after a DSN and a reviewed data-handling policy are available. Analytics and ambient audio are not enabled in this build.
+Use a managed MongoDB Atlas database with network access limited to the deployed service. Use HTTPS for both the frontend and API, rotate the initial admin password, and never publish `.env` files.
