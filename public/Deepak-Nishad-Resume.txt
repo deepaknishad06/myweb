@@ -1,0 +1,46 @@
+DEEPAK NISHAD
+MERN Stack Developer | Full Stack Web Developer
+Punjab, India
+
+Email: dcreation2706@gmail.com
+Phone: +91 8699 358 629
+GitHub: https://github.com/deepaknishad06
+LinkedIn: https://www.linkedin.com/in/deepak-nishad-2423b8354/
+Portfolio: https://deepaknishad.com
+
+PROFILE
+MERN Stack Developer building responsive websites, CRM platforms, SaaS products and business
+applications with modern technologies, clean code and practical problem-solving.
+
+SKILLS
+Frontend: HTML5, CSS3, JavaScript, React.js, TypeScript, Responsive Web Design
+Backend: Node.js, Express.js, REST API development, API integration
+Database: MongoDB, Mongoose
+Tools: Git & GitHub, VS Code, Postman, Vite, npm
+Other: SaaS and CRM development, WhatsApp Cloud API integration, third-party API integration,
+database management, performance optimization
+
+EXPERIENCE
+MERN Stack Developer Intern, Techcadd — 6 months
+- Built responsive frontend interfaces with React.js and JavaScript.
+- Gained practical experience with Node.js and Express.js.
+- Integrated MongoDB databases and REST APIs.
+- Worked on real-world tasks from start to finish.
+
+EDUCATION
+Bachelor of Computer Applications (BCA)
+Doaba College, Jalandhar
+Affiliated with Guru Nanak Dev University (GNDU)
+Batch 2023–2026
+
+FEATURED PROJECTS
+WhatsApp Bulk Messaging SaaS — WhatsApp Cloud API campaigns, contacts, templates, scheduling
+and client management.
+Company CRM Software — Lead management, meetings, team assignments, notifications, customer
+management, reports and analytics.
+Taraharson Agro — https://taraharsonagro.com
+Prince Bus Service — https://princebusservice.com
+Abdullah Hospital — https://abdullahhospital.com
+Kilkari Healthcare Centre — https://kilkarihealthcarecentre.com
+Dreams Media — https://dreamsmedia.co.in
+Digital Expertz — https://digitalexpertz.com

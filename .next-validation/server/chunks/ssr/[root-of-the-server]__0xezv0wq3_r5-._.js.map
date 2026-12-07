@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/about/page.tsx"],"sourcesContent":["import type { Metadata } from \"next\";\nimport Link from \"next/link\";\n\nexport const metadata: Metadata = { title: \"About the studio\" };\n\nexport default function AboutPage() {\n  return (\n    <main className=\"subpage subpage-copy\">\n      <Link className=\"back-link\" href=\"/\">\n        ← Back to studio\n      </Link>\n      <span className=\"eyebrow\">SMALL BY DESIGN · BIG ON CRAFT</span>\n      <h1>\n        Good work comes\n        <br />\n        from <span>good people.</span>\n      </h1>\n      <p>\n        We are an independent digital studio partnering with curious founders and ambitious teams.\n        Strategy, design and technology live under one roof, so the details never get lost between\n        handoffs.\n      </p>\n      <p>\n        Our sweet spot is the space between beautiful and useful: digital experiences with a point\n        of view, built to make a measurable difference.\n      </p>\n      <Link className=\"button button-light\" href=\"/#contact\">\n        Start a conversation <span aria-hidden=\"true\">↗</span>\n      </Link>\n    </main>\n  );\n}\n"],"names":["metadata","title","AboutPage","className","href"],"mappings":"gBACA,EAAA,EAAA,CAAA,CAAA,wBAIe,SAASE,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,OAAA,CAAKC,UAAU,iCACd,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,OAAI,CAAA,CAACA,UAAU,YAAYC,KAAK,aAAI,qBAGrC,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKD,UAAU,mBAAU,mCAC1B,CAAA,EAAA,EAAA,IAAA,EAAC,KAAA,WAAG,kBAEF,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAA,GAAK,QACD,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,UAAK,oBAEb,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,UAAE,oMAKH,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,UAAE,+IAIH,CAAA,EAAA,EAAA,IAAA,EAAC,EAAA,OAAI,CAAA,CAACA,UAAU,sBAAsBC,KAAK,sBAAY,wBAChC,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAK,cAAY,gBAAO,WAItD,eA5BkC,CAAEH,MAAO,kBAAmB"}},
+    {"offset": {"line": 0, "column": 1042}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1066}, "map": {"version":3,"sources":["../../../../app/icon.svg.mjs%20%28structured%20image%20object%29"],"sourcesContent":["import src from \"IMAGE\";\nexport default { src, width: 64, height: 64 }\n"],"names":["src","width","height"],"mappings":"MACe,CAAEA,IADjB,AACiBA,EADjB,CAAA,CAAA,OACiBA,OAAG,CAAEC,MAAO,GAAIC,OAAQ,EAAG"}},
+    {"offset": {"line": 0, "column": 1137}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1144}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1288}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1295}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1323}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 1330}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 1426}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

@@ -1,0 +1,13 @@
+import mongoose, { Schema } from "mongoose";
+const contactMessageSchema = new Schema({
+    name: { type: String, required: true, trim: true, maxlength: 100 },
+    email: { type: String, required: true, trim: true, lowercase: true, maxlength: 254 },
+    project: { type: String, required: true, trim: true, maxlength: 3000 },
+    emailNotification: {
+        status: { type: String, enum: ["pending", "sent", "unconfigured", "failed"], required: true },
+        error: { type: String, maxlength: 300 },
+    },
+    readAt: { type: Date },
+}, { timestamps: true, versionKey: false });
+export const ContactMessageModel = mongoose.models.ContactMessage ??
+    mongoose.model("ContactMessage", contactMessageSchema);

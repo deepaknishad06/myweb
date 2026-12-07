@@ -1,0 +1,34 @@
+1:"/_next/static/chunks/12zzghlqdi8c5.js"
+2:"LoadingBoundaryProvider"
+3:I[39756,["$1"],"$2"]
+4:"$Sreact.fragment"
+5:I[39756,["$1"],"default"]
+6:I[37457,["$1"],"default"]
+7:"/_next/static/chunks/2-ue40fbvxqhl.js"
+8:I[22016,["$7"],""]
+f:I[97367,["$1"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$1"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$1"],"$15"]
+:HL["/_next/static/chunks/3c58pllv8plit.css","style"]
+a:X
+d:X
+d:C
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$4","c",{"children":[["$","main",null,{"className":"subpage subpage-copy","children":[["$","$L8",null,{"className":"back-link","href":"/","children":"← Back to studio"}],["$","span",null,{"className":"eyebrow","children":"SMALL BY DESIGN · BIG ON CRAFT"}],["$","h1",null,{"children":["Good work comes",["$","br",null,{}],"from ",["$","span",null,{"children":"good people."}]]}],["$","p",null,{"children":"We are an independent digital studio partnering with curious founders and ambitious teams. Strategy, design and technology live under one roof, so the details never get lost between handoffs."}],["$","p",null,{"children":"Our sweet spot is the space between beautiful and useful: digital experiences with a point of view, built to make a measurable difference."}],["$","$L8",null,{"className":"button button-light","href":"/#contact","children":["Start a conversation ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/2-ue40fbvxqhl.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$a"}}]]
+b:[["children",{"s":"about","h":96,"d":{"r":["$","$4","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@c","v":"$d","s":"$a"},"c":"$Qe"}]]
+0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L3",null,{"loading":[["$","main","l",{"className":"route-loading","aria-label":"Loading Perfect web dev","children":[["$","span",null,{"className":"loading-mark","aria-hidden":"true","children":"P."}],["$","span",null,{"children":"Making a little space..."}]]}],[],null],"children":["$","$4","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3c58pllv8plit.css","precedence":"next"}]],["$","html",null,{"lang":"en","className":"_1nEfJq_variable -2Pd1W_variable BrHHUG_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip-link","href":"#main","children":"Skip to content"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"name\":\"Perfect web dev\",\"url\":\"https://perfectweb.dev\",\"description\":\"An independent digital studio building distinctive websites and digital products for ambitious brands.\",\"email\":\"hello@perfectweb.dev\",\"sameAs\":[\"https://wa.me/15550142738\"]},{\"@type\":\"WebSite\",\"name\":\"Perfect web dev\",\"url\":\"https://perfectweb.dev\",\"description\":\"We build websites that feel alive.\"},{\"@type\":\"Service\",\"name\":\"Digital strategy, design and development\",\"provider\":{\"@type\":\"Organization\",\"name\":\"Perfect web dev\"},\"serviceType\":[\"Web development\",\"Digital strategy\",\"Digital design\"],\"areaServed\":\"Worldwide\"}]}"}}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","main",null,{"className":"not-found","children":[["$","span",null,{"className":"eyebrow","children":"404 · LOST IN SPACE"}],["$","h1",null,{"children":["This page drifted",["$","br",null,{}],["$","span",null,{"children":"out of orbit."}]]}],["$","p",null,{"children":"Let's get you back to somewhere that feels like home."}],["$","$L8",null,{"className":"button button-light","href":"/","children":["Return to earth ",["$","span",null,{"aria-hidden":"true","children":"↗"}]]}]]}],[]]}]]}]}]]}]}],"p":"$@9","v":null,"s":"$a"},"c":"$Qb"},"h":{"r":["$","$4","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#05060a"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"About the studio — Perfect web dev®"}],["$","meta","1",{"name":"description","content":"An independent digital studio building distinctive websites and digital products for ambitious brands."}],["$","meta","2",{"name":"application-name","content":"Perfect web dev"}],["$","meta","3",{"name":"robots","content":"index, follow"}],["$","link","4",{"rel":"canonical","href":"https://perfectweb.dev"}],["$","meta","5",{"property":"og:title","content":"Perfect web dev® — Digital experiences with a pulse"}],["$","meta","6",{"property":"og:description","content":"We build websites that feel alive."}],["$","meta","7",{"property":"og:url","content":"https://perfectweb.dev"}],["$","meta","8",{"property":"og:site_name","content":"Perfect web dev"}],["$","meta","9",{"property":"og:image","content":"https://perfectweb.dev/opengraph-image?ca467baa9a11e0f2"}],["$","meta","10",{"property":"og:image:type","content":"image/png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Perfect web dev — We build websites that feel alive."}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Perfect web dev®"}],["$","meta","17",{"name":"twitter:description","content":"We build websites that feel alive."}],["$","meta","18",{"name":"twitter:image","content":"https://perfectweb.dev/opengraph-image?ca467baa9a11e0f2"}],["$","meta","19",{"name":"twitter:image:alt","content":"Perfect web dev — We build websites that feel alive."}],["$","meta","20",{"name":"twitter:image:type","content":"image/png"}],["$","meta","21",{"name":"twitter:image:width","content":"1200"}],"$L17","$L18","$L19"]}]}],null]}],"$L1a"]}],"p":"$@1b","v":null,"s":"$a"}},"u":"$@1c","b":"Jk48BA4a-yjJODO1Y8MhI"}
+1d:I[27201,["$1"],"IconMark"]
+11:null
+17:["$","meta","22",{"name":"twitter:image:height","content":"630"}]
+18:["$","link","23",{"rel":"icon","href":"/icon.svg?icon.0q8ozxc1aeczl.svg","sizes":"any","type":"image/svg+xml"}]
+19:["$","$L1d","24",{}]
+1a:["$","meta",null,{"name":"next-size-adjust","content":""}]
+a:300
+1c:true
+a:C
+c:"$undefined"
+9:"$undefined"
+1b:"$undefined"
+12:"$undefined"

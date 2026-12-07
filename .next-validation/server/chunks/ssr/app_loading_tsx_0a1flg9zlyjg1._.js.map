@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/loading.tsx"],"sourcesContent":["export default function Loading() {\n  return (\n    <main className=\"route-loading\" aria-label=\"Loading Perfect web dev\">\n      <span className=\"loading-mark\" aria-hidden=\"true\">\n        P.\n      </span>\n      <span>Making a little space...</span>\n    </main>\n  );\n}\n"],"names":["Loading","className"],"mappings":"iCAAe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,OAAA,CAAKC,UAAU,gBAAgB,aAAW,oCACzC,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKA,UAAU,eAAe,cAAY,gBAAO,OAGlD,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,UAAK,+BAGZ"}},
+    {"offset": {"line": 0, "column": 325}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 332}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 360}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

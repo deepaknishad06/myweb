@@ -1,0 +1,22 @@
+{
+  "name": "perfect-web-dev",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Deepak Nishad's immersive MERN Stack developer portfolio",
+  "scripts": {
+    "setup": "node scripts/install.mjs",
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/run-task.mjs build",
+    "typecheck": "node scripts/run-task.mjs typecheck",
+    "lint": "node scripts/run-task.mjs lint",
+    "test": "node scripts/run-task.mjs test",
+    "responsive:audit": "npm --prefix client run responsive:audit",
+    "seed": "npm --prefix server run seed",
+    "create-admin": "npm --prefix server run create-admin",
+    "resume": "npm --prefix server run resume"
+  },
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
+  }
+}
