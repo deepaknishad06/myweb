@@ -87,47 +87,6 @@ function createTextTexture(
   return texture;
 }
 
-function createCodeTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 1024;
-  canvas.height = 640;
-  const context = canvas.getContext("2d");
-  if (!context) throw new Error("Could not create the code display texture.");
-  const background = context.createLinearGradient(0, 0, 1024, 640);
-  background.addColorStop(0, "#0b1120");
-  background.addColorStop(1, "#101426");
-  context.fillStyle = background;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = "#182139";
-  context.fillRect(0, 0, canvas.width, 48);
-  for (let index = 0; index < 3; index += 1) {
-    context.beginPath();
-    context.fillStyle = ["#ff758f", "#ffd166", "#70d6a5"][index];
-    context.arc(25 + index * 22, 24, 6, 0, Math.PI * 2);
-    context.fill();
-  }
-  const lines = [
-    ["const", "#9dbeff"], [" portfolio = {", "#e7ebf5"],
-    ["  name: 'Deepak Nishad',", "#b8c5dc"],
-    ["  stack: ['React', 'Node.js'],", "#a9bdfa"],
-    ["  database: 'MongoDB',", "#89dfc2"],
-    ["  build: () => 'useful software'", "#d4b8ff"],
-    ["};", "#e7ebf5"],
-    ["", "#e7ebf5"],
-    ["export default portfolio;", "#9dbeff"],
-  ] as const;
-  context.font = "28px 'JetBrains Mono', monospace";
-  lines.forEach(([line, color], index) => {
-    context.fillStyle = "#65738c";
-    context.fillText(String(index + 1).padStart(2, "0"), 30, 104 + index * 52);
-    context.fillStyle = color;
-    context.fillText(line, 88, 104 + index * 52);
-  });
-  const texture = new CanvasTexture(canvas);
-  texture.colorSpace = SRGBColorSpace;
-  return texture;
-}
-
 function LabelPlane({
   text,
   position,
@@ -149,63 +108,8 @@ function LabelPlane({
   );
 }
 
-function MernOrb({
-  letter,
-  label,
-  color,
-  position,
-}: {
-  letter: string;
-  label: string;
-  color: string;
-  position: [number, number, number];
-}) {
-  const texture = useMemo(() => createTextTexture(letter, "#F2F5FF", `${color}D8`), [letter, color]);
-  useEffect(() => () => texture.dispose(), [texture]);
-  return (
-    <group position={position}>
-      <mesh>
-        <sphereGeometry args={[0.31, 32, 32]} />
-        <meshPhysicalMaterial
-          color={color}
-          map={texture}
-          roughness={0.12}
-          metalness={0.38}
-          clearcoat={1}
-          clearcoatRoughness={0.08}
-          emissive={color}
-          emissiveIntensity={0.18}
-        />
-      </mesh>
-      <mesh position={[0, -0.5, 0]}>
-        <planeGeometry args={[0.92, 0.18]} />
-        <meshBasicMaterial color="#c6d3f8" transparent opacity={0.8} />
-      </mesh>
-      <LabelPlane text={label} position={[0, -0.5, 0.012]} scale={[0.9, 0.16, 1]} color="#c6d3f8" />
-    </group>
-  );
-}
-
-function MernOrbit() {
-  const orbit = useRef<Group | null>(null);
-  useFrame((state, delta) => {
-    if (orbit.current) orbit.current.rotation.z += delta * 0.045;
-    if (orbit.current) orbit.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.18) * 0.08;
-  });
-  return (
-    <group ref={orbit} position={[2.35, 0.05, 0]}>
-      <MernOrb letter="M" label="MONGODB" color="#398E73" position={[0, 2.3, 0]} />
-      <MernOrb letter="E" label="EXPRESS" color="#8B75D6" position={[2.3, 0, 0]} />
-      <MernOrb letter="R" label="REACT" color="#388FC2" position={[0, -2.3, 0]} />
-      <MernOrb letter="N" label="NODE.JS" color="#75A64C" position={[-2.3, 0, 0]} />
-    </group>
-  );
-}
-
 function HeroLaptop() {
-  const screen = useMemo(() => createCodeTexture(), []);
   const laptop = useRef<Group | null>(null);
-  useEffect(() => () => screen.dispose(), [screen]);
   useFrame((state) => {
     if (laptop.current) {
       laptop.current.rotation.y = -0.12 + Math.sin(state.clock.elapsedTime * 0.19) * 0.035;
@@ -233,7 +137,14 @@ function HeroLaptop() {
         </mesh>
         <mesh position={[0, 0, 0.071]}>
           <planeGeometry args={[3.42, 1.87]} />
-          <meshBasicMaterial map={screen} toneMapped={false} />
+          <meshPhysicalMaterial
+            color="#0d1426"
+            roughness={0.12}
+            metalness={0.35}
+            emissive="#315ac8"
+            emissiveIntensity={0.28}
+            clearcoat={1}
+          />
         </mesh>
       </group>
       <mesh position={[0, -0.77, -0.95]} rotation={[Math.PI / 2, 0, 0]}>
@@ -335,9 +246,6 @@ function AboutWorld() {
         <sphereGeometry args={[1, 32, 32]} />
         <meshBasicMaterial color="#9ab4ff" wireframe transparent opacity={0.12} />
       </mesh>
-      <LabelPlane text="{ }" position={[-2.3, 1.3, 0]} scale={[0.8, 0.4, 1]} color="#b4c5ff" />
-      <LabelPlane text="</>" position={[2.25, 1.1, 0]} scale={[0.8, 0.4, 1]} color="#a8e8f4" />
-      <LabelPlane text="=>" position={[2, -1.7, 0]} scale={[0.72, 0.34, 1]} color="#d5b9ff" />
       <pointLight color="#567eff" intensity={20} position={[0, 0, 2]} />
     </group>
   );
@@ -619,7 +527,6 @@ export function ExperienceCanvas() {
       {!simplified && <pointLight color="#8B5CF6" intensity={14} position={[-4, -1, -16]} />}
       <CameraPath />
       <HeroLaptop />
-      <MernOrbit />
       <ParticleField />
       <AboutWorld />
       {tier !== "low" && !simplified && <SkillsWorld />}

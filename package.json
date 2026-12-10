@@ -4,6 +4,7 @@
   "private": true,
   "description": "Deepak Nishad's immersive MERN Stack developer portfolio",
   "scripts": {
+    "postinstall": "node scripts/patch-r3f-timer.mjs",
     "setup": "node scripts/install.mjs",
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/run-task.mjs build",

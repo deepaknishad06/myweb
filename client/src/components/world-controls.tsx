@@ -57,23 +57,38 @@ export function CustomCursor() {
 export function SoundToggle() {
   const enabled = useSiteStore((state) => state.soundEnabled);
   const setEnabled = useSiteStore((state) => state.setSoundEnabled);
+  const [open, setOpen] = useState(false);
 
   return (
-    <button
-      className="sound-toggle"
-      type="button"
-      aria-pressed={enabled}
-      aria-label={enabled ? "Mute interface sounds" : "Enable interface sounds"}
-      onClick={() => {
-        const next = !enabled;
-        setEnabled(next);
-        window.localStorage.setItem("perfect-sound", next ? "on" : "off");
-        if (next) window.setTimeout(() => playUiSound(660), 0);
-      }}
-    >
-      {enabled ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
-      <span>SOUND {enabled ? "ON" : "OFF"}</span>
-    </button>
+    <div className="settings-menu">
+      <button
+        className="sound-toggle"
+        type="button"
+        aria-expanded={open}
+        aria-controls="settings-panel"
+        aria-label="Open settings"
+        onClick={() => setOpen((value) => !value)}
+      >
+        Settings
+      </button>
+      {open && (
+        <div className="settings-panel" id="settings-panel" role="group" aria-label="Interface settings">
+          <button
+            type="button"
+            aria-pressed={enabled}
+            onClick={() => {
+              const next = !enabled;
+              setEnabled(next);
+              window.localStorage.setItem("perfect-sound", next ? "on" : "off");
+              if (next) window.setTimeout(() => playUiSound(660), 0);
+            }}
+          >
+            {enabled ? <Volume2 size={14} aria-hidden="true" /> : <VolumeX size={14} aria-hidden="true" />}
+            Sound {enabled ? "on" : "off"}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
 

@@ -119,6 +119,32 @@ export function ExperienceRuntime() {
     if (!canRender3D) setRenderer(null);
   }, [canRender3D]);
 
+  useEffect(() => {
+    document.documentElement.dataset.deviceTier = tier;
+  }, [tier]);
+
+  useEffect(() => {
+    if (!canRender3D || tier === "low") return;
+    let frames = 0;
+    let startedAt = performance.now();
+    let frame = 0;
+    const measure = () => {
+      frames += 1;
+      const elapsed = performance.now() - startedAt;
+      if (elapsed >= 3000) {
+        const fps = frames * 1000 / elapsed;
+        const current = useSiteStore.getState().deviceTier;
+        if (fps < 30 && current === "medium") setTier("low");
+        else if (fps < 45 && current === "high") setTier("medium");
+        frames = 0;
+        startedAt = performance.now();
+      }
+      frame = window.requestAnimationFrame(measure);
+    };
+    frame = window.requestAnimationFrame(measure);
+    return () => window.cancelAnimationFrame(frame);
+  }, [canRender3D, tier, setTier]);
+
   return (
     <div className="experience-canvas" aria-hidden="true">
       {(!ready || !canRender3D || contextLost) && <div className="canvas-loading" />}

@@ -53,8 +53,6 @@ export function HomePage() {
   return (
     <>
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-        <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow hero-kicker">
             <span className="status-dot" /> Open for freelance and full-time · {brand.location}
@@ -91,9 +89,6 @@ export function HomePage() {
             {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
           <div className="about-orbit-card" aria-hidden="true">
-            <span className="orbit-symbol orbit-symbol-one">{`{ }`}</span>
-            <span className="orbit-symbol orbit-symbol-two">&lt;/&gt;</span>
-            <span className="orbit-symbol orbit-symbol-three">=&gt;</span>
             <div className="about-core"><span>D.</span></div>
             <span className="about-core-caption">FRONTEND → FULL STACK</span>
           </div>

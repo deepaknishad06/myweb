@@ -214,6 +214,25 @@ function AppRoutes() {
 
 export function App() {
   useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[href]");
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || url.href === window.location.href) return;
+      if (link.hasAttribute("download") || link.target === "_blank") return;
+      event.preventDefault();
+      const navigate = () => window.location.assign(url.href);
+      if ("startViewTransition" in document) {
+        document.startViewTransition(navigate);
+      } else {
+        navigate();
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+  useEffect(() => {
     const path = window.location.pathname;
     const page = path === "/about"
       ? ["About Deepak Nishad", "Learn about Deepak Nishad, a MERN Stack and full-stack web developer in Punjab, India."]
