@@ -125,7 +125,7 @@ export function ExperienceRuntime() {
       {ready && canRender3D && (
         <Suspense fallback={<div className="canvas-loading" />}>
           <Canvas
-            frameloop="never"
+            frameloop="demand"
             dpr={
               phoneViewport
                 ? [1, 1.5]

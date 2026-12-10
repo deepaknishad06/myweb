@@ -57,27 +57,23 @@ export function HomePage() {
         <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow hero-kicker">
-            <span className="status-dot" /> {brand.line} · {brand.role}
+            <span className="status-dot" /> Open for freelance and full-time · {brand.location}
           </p>
           <h1 id="hero-title">
-            I build web apps that are
+            I build products that
             <br />
-            <span className="gradient-text">fast, scalable and easy to use.</span>
+            <span className="gradient-text">work for real businesses.</span>
           </h1>
           <p className="hero-subtitle">
-            From business websites to CRM platforms and WhatsApp SaaS products, I turn ideas into
-            working digital solutions with modern technologies, clean code and practical
-            problem-solving.
+            MERN Stack developer building business websites, CRM platforms and SaaS products in
+            Punjab, India.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">
-              View My Projects <ArrowUpRight size={15} aria-hidden="true" />
+              View selected work <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <a className="button button-quiet" href="#contact">
-              Contact Me <ArrowDown size={14} aria-hidden="true" />
-            </a>
-            <a className="button button-quiet" href="/Deepak-Nishad-Resume.pdf" download>
-              Download Resume <ArrowDown size={14} aria-hidden="true" />
+              Start a project <ArrowDown size={14} aria-hidden="true" />
             </a>
           </div>
         </div>

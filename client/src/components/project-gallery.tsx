@@ -4,13 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import { projects } from "@shared/projects";
 import type { Project } from "@shared/projects";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { useSiteStore } from "@/store/site-store";
 import { apiUrl } from "@/lib/api-url";
 import { projectListSchema } from "@/lib/project-response-schema";
@@ -51,21 +44,11 @@ function ProjectPreview({ project }: { project: Project }) {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const [open, setOpen] = useState(false);
   const setHoveredProject = useSiteStore((state) => state.setHoveredProject);
-  const setModalOpen = useSiteStore((state) => state.setModalOpen);
 
   return (
-    <Dialog
-      open={open}
-      onOpenChange={(nextOpen) => {
-        setOpen(nextOpen);
-        setModalOpen(nextOpen);
-      }}
-    >
-      <DialogTrigger asChild>
-        <motion.button
-          type="button"
+    <motion.a
+          href={`/work/${project.slug}`}
           className={`project-card${index === 0 ? " project-card-featured" : ""}`}
           initial={
             window.innerWidth >= 1024 &&
@@ -88,44 +71,33 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <span className="project-meta"><span>{project.category}</span><span>0{index + 1}</span></span>
           <span className="project-title">{project.name}<ArrowUpRight size={17} aria-hidden="true" /></span>
           <span className="project-description">{project.description}</span>
-        </motion.button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogTitle className="dialog-project-title">{project.name}</DialogTitle>
-        <DialogDescription className="dialog-project-description">{project.description}</DialogDescription>
-        <ProjectPreview project={project} />
-        <div className="dialog-actions">
-          {project.visitUrl ? (
-            <a className="button button-primary" href={project.visitUrl} target="_blank" rel="noreferrer">
-              Visit {project.name} <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          ) : (
-            <a
-              className="button button-primary"
-              href="#contact"
-              onClick={() => {
-                setOpen(false);
-                setModalOpen(false);
-              }}
-            >
-              Ask me about this project <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-          )}
-          <span className="eyebrow">{project.category}</span>
-        </div>
-      </DialogContent>
-    </Dialog>
+        </motion.a>
   );
 }
 
 export function ProjectGallery() {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("All");
+  const initialFilter = new URLSearchParams(window.location.search).get("cat");
+  const [filter, setFilter] = useState<(typeof filters)[number]>(
+    filters.includes(initialFilter as (typeof filters)[number])
+      ? (initialFilter as (typeof filters)[number])
+      : "All",
+  );
   const [projectList, setProjectList] = useState<Project[]>([...projects]);
   const [projectLoadMessage, setProjectLoadMessage] = useState("");
   const visibleProjects = useMemo(
-    () => filter === "All" ? projectList : projectList.filter((project) => project.filter === filter),
+    () => {
+      const selected = filter === "All" ? projectList : projectList.filter((project) => project.filter === filter);
+      return selected.slice(0, 6);
+    },
     [filter, projectList],
   );
+
+  useEffect(() => {
+    const nextUrl = new URL(window.location.href);
+    if (filter === "All") nextUrl.searchParams.delete("cat");
+    else nextUrl.searchParams.set("cat", filter.toLowerCase());
+    window.history.replaceState(null, "", `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+  }, [filter]);
 
   useEffect(() => {
     let active = true;

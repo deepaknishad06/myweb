@@ -61,7 +61,9 @@ try {
       } else if (route === "/responsive-audit-not-found") {
         await page.locator(".not-found").waitFor();
       } else {
-        await page.getByRole("heading", { name: /I build web apps that are/i }).waitFor();
+        await page
+          .getByRole("heading", { level: 1 })
+          .waitFor();
       }
 
       const metrics = await page.evaluate(() => ({
@@ -138,7 +140,7 @@ try {
     const pageErrors = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-    await page.getByRole("heading", { name: /I build web apps that are/i }).waitFor();
+    await page.getByRole("heading", { level: 1 }).waitFor();
     const trigger = page.locator(".menu-toggle");
     await trigger.click();
     await page.waitForFunction(() => document.querySelector(".menu-toggle")?.getAttribute("aria-expanded") === "true");
@@ -247,7 +249,7 @@ try {
     });
     const reducedPage = await reducedContext.newPage();
     await reducedPage.goto(baseURL, { waitUntil: "domcontentloaded" });
-    await reducedPage.getByRole("heading", { name: /I build web apps that are/i }).waitFor();
+    await reducedPage.getByRole("heading", { level: 1 }).waitFor();
     const reducedState = await reducedPage.evaluate(() => ({
       canvasCount: document.querySelectorAll(".experience-canvas canvas").length,
       headingOpacity: getComputedStyle(document.querySelector(".hero h1")).opacity,

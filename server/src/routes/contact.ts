@@ -33,6 +33,8 @@ contactRouter.post("/", contactLimiter, async (request, response) => {
   const message = await ContactMessageModel.create({
     name: parsed.data.name,
     email: parsed.data.email,
+    projectType: parsed.data.projectType,
+    budget: parsed.data.budget,
     project: parsed.data.project,
     emailNotification: { status: "pending" },
   });

@@ -4,12 +4,11 @@ import { brand } from "@shared/brand";
 import { useSiteStore } from "@/store/site-store";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#work" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", anchor: "#about", route: "/about" },
+  { label: "Work", anchor: "#work", route: "/work" },
+  { label: "Services", anchor: "#services", route: "/services" },
+  { label: "Resume", anchor: "#experience", route: "/resume" },
+  { label: "Contact", anchor: "#contact", route: "/contact" },
 ];
 
 export function SiteHeader() {
@@ -22,6 +21,8 @@ export function SiteHeader() {
   const setTheme = useSiteStore((state) => state.setTheme);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const mobileMenu = useRef<HTMLDivElement>(null);
+  const isHome = window.location.pathname === "/";
+  const getLinkHref = (link: (typeof links)[number]) => isHome ? link.anchor : link.route;
 
   useEffect(() => {
     let previousY = window.scrollY;
@@ -45,7 +46,7 @@ export function SiteHeader() {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const sections = links
-      .map((link) => document.querySelector<HTMLElement>(link.href))
+      .map((link) => document.querySelector<HTMLElement>(link.anchor))
       .filter((section): section is HTMLElement => section !== null);
     const observer = new IntersectionObserver(
       (entries) => {
@@ -152,6 +153,10 @@ export function SiteHeader() {
   };
   const navigateFromMenu = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
+    if (href.startsWith("/")) {
+      window.location.assign(href);
+      return;
+    }
     window.history.pushState(null, "", href);
     setMenuOpen(false);
     const target = document.querySelector<HTMLElement>(href);
@@ -174,7 +179,7 @@ export function SiteHeader() {
       </a>
       <nav className="desktop-nav" aria-label="Main navigation">
         {links.map((link) => (
-          <a href={link.href} key={link.href} aria-current={activeSection === link.href ? "location" : undefined}>
+          <a href={getLinkHref(link)} key={link.label} aria-current={isHome && activeSection === link.anchor ? "location" : (!isHome && window.location.pathname === link.route ? "page" : undefined)}>
             {link.label}
           </a>
         ))}
@@ -217,11 +222,11 @@ export function SiteHeader() {
           <nav aria-label="Mobile navigation">
             {links.map((link, index) => (
               <a
-                href={link.href}
-                key={link.href}
-                aria-current={activeSection === link.href ? "location" : undefined}
+                href={getLinkHref(link)}
+                key={link.label}
+                aria-current={isHome && activeSection === link.anchor ? "location" : (!isHome && window.location.pathname === link.route ? "page" : undefined)}
                 style={{ animationDelay: `${index * 45}ms` }}
-                onClick={(event) => navigateFromMenu(event, link.href)}
+                onClick={(event) => navigateFromMenu(event, getLinkHref(link))}
               >
                 <span>0{index + 1}</span>{link.label}<span aria-hidden="true">↗</span>
               </a>

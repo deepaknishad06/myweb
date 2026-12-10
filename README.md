@@ -78,6 +78,18 @@ Set `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` in `server/.env` before running 
 
 The project gallery textures are procedural representations, not screenshots of client sites. Replace those textures with approved WebP/AVIF project images when you have them. The 3D scene requires WebGL2; reduced-motion preferences and browsers without WebGL receive a lightweight CSS fallback. Low-tier WebGL devices keep a simplified 3D scene while all portfolio content remains in semantic HTML.
 
+## Public routes
+
+- `/` — portfolio homepage
+- `/about` — biography and education
+- `/services` — offer groups and process
+- `/work` — project index
+- `/work/:slug` — case-study route
+- `/contact` — enquiry form and direct contact actions
+- `/resume` — HTML resume with PDF download
+- `/privacy` — privacy notice
+- `/admin` — private project and message administration
+
 ## Deployment
 
 ### Frontend: Vercel

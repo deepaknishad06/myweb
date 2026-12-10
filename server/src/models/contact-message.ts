@@ -4,6 +4,8 @@ const contactMessageSchema = new Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 100 },
     email: { type: String, required: true, trim: true, lowercase: true, maxlength: 254 },
+    projectType: { type: String, trim: true, maxlength: 40 },
+    budget: { type: String, trim: true, maxlength: 40 },
     project: { type: String, required: true, trim: true, maxlength: 3000 },
     emailNotification: {
       status: { type: String, enum: ["pending", "sent", "unconfigured", "failed"], required: true },

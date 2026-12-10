@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Button } from "@/components/ui/button";
 import { useSiteStore } from "@/store/site-store";
 import { playUiSound } from "@/lib/sound";
+import { brand } from "@shared/brand";
 
 export function CustomCursor() {
   const cursor = useRef<HTMLDivElement>(null);
@@ -83,10 +84,15 @@ export function HireTerminal() {
   const [celebration, setCelebration] = useState(0);
   const triggerContactBurst = useSiteStore((state) => state.triggerContactBurst);
   const setModalOpen = useSiteStore((state) => state.setModalOpen);
+  const theme = useSiteStore((state) => state.theme);
+  const setTheme = useSiteStore((state) => state.setTheme);
 
   useEffect(() => {
     const openTerminal = (event: KeyboardEvent) => {
-      if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "p") {
+      if (
+        ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") ||
+        (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "p")
+      ) {
         event.preventDefault();
         setOpen(true);
         setModalOpen(true);
@@ -123,9 +129,9 @@ export function HireTerminal() {
           setOpen(true);
           setModalOpen(true);
         }}
-        aria-label="Open developer terminal"
+        aria-label="Open command palette"
       >
-        <span aria-hidden="true">&gt;_</span><small>TERMINAL</small>
+        <span aria-hidden="true">&gt;_</span><small>COMMANDS</small>
       </button>
       <Dialog
         open={open}
@@ -135,8 +141,15 @@ export function HireTerminal() {
         }}
       >
         <DialogContent className="terminal-dialog">
-          <DialogTitle className="terminal-title">deepak@portfolio:~</DialogTitle>
-          <DialogDescription className="terminal-description">Type a command to continue.</DialogDescription>
+          <DialogTitle className="terminal-title">Command palette</DialogTitle>
+          <DialogDescription className="terminal-description">Navigate or copy a useful action.</DialogDescription>
+          <div className="command-grid" role="menu">
+            <button type="button" role="menuitem" onClick={() => { const next = theme === "dark" ? "light" : "dark"; setTheme(next); window.localStorage.setItem("perfect-theme", next); }}>Toggle theme</button>
+            <button type="button" role="menuitem" onClick={() => navigator.clipboard?.writeText(brand.email)}>Copy email</button>
+            <button type="button" role="menuitem" onClick={() => window.open("/Deepak-Nishad-Resume.pdf", "_blank")}>Download resume</button>
+            <button type="button" role="menuitem" onClick={() => window.open(brand.whatsapp, "_blank", "noopener,noreferrer")}>Open WhatsApp</button>
+            <button type="button" role="menuitem" onClick={() => { setOpen(false); setModalOpen(false); document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }); }}>Start a project</button>
+          </div>
           <form onSubmit={runCommand}>
             <label className="terminal-command">
               <span aria-hidden="true">$</span>

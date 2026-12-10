@@ -1,8 +1,8 @@
 export const profile = {
   about: [
-    "I'm Deepak Nishad, a MERN Stack Developer who loves building modern web applications and software that people actually use.",
-    "I started with frontend development and grew into backend work, databases, API integration and full-stack applications. Today I build responsive websites, business management systems, CRM platforms and SaaS products.",
-    "I enjoy real-world projects, exploring new technologies and turning complex ideas into functional digital products. Whether it is a clean business website or a multi-module platform, I focus on clean code, performance and a smooth user experience.",
+    "I am Deepak Nishad, a MERN Stack and full-stack web developer based in Punjab, India.",
+    "I build responsive websites, business management systems, CRM platforms and SaaS products. My work spans React interfaces, Node.js and Express APIs, MongoDB databases and third-party integrations.",
+    "My approach is direct: understand the problem, build the essential workflow, test it on real screens and launch a maintainable system.",
   ],
   skills: [
     {

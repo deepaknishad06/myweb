@@ -20,7 +20,7 @@ export function ContactForm() {
     formState: { errors, isSubmitting },
   } = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: { name: "", email: "", project: "", website: "" },
+    defaultValues: { name: "", email: "", projectType: "Business website", budget: "Not sure", project: "", website: "" },
   });
   async function submit(values: ContactValues) {
     setStatus({ kind: "sending", message: "Sending your note..." });
@@ -77,6 +77,30 @@ export function ContactForm() {
             aria-invalid={Boolean(errors.email)}
           />
           {errors.email && <span className="field-error">{errors.email.message}</span>}
+        </label>
+      </div>
+      <div className="form-grid">
+        <label className="form-field">
+          <span>Project type</span>
+          <select {...register("projectType")} defaultValue="Business website">
+            <option>Business website</option>
+            <option>Web application</option>
+            <option>CRM</option>
+            <option>SaaS</option>
+            <option>API integration</option>
+            <option>Maintenance</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label className="form-field">
+          <span>Budget <small>(optional)</small></span>
+          <select {...register("budget")} defaultValue="Not sure">
+            <option>Not sure</option>
+            <option>Under ₹25k</option>
+            <option>₹25k–₹50k</option>
+            <option>₹50k–₹1 lakh</option>
+            <option>₹1 lakh+</option>
+          </select>
         </label>
       </div>
       <label className="form-field">

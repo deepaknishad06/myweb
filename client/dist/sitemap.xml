@@ -5,4 +5,18 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url><loc>https://deepaknishad.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://deepaknishad.com/services</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://deepaknishad.com/work</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://deepaknishad.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://deepaknishad.com/resume</loc><changefreq>yearly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://deepaknishad.com/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://deepaknishad.com/work/whatsapp-bulk-messaging-saas</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://deepaknishad.com/work/company-crm-software</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://deepaknishad.com/work/taraharson-agro</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://deepaknishad.com/work/prince-bus-service</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://deepaknishad.com/work/abdullah-hospital</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://deepaknishad.com/work/kilkari-healthcare-centre</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://deepaknishad.com/work/dreams-media</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://deepaknishad.com/work/digital-expertz</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
