@@ -14,3 +14,10 @@ for (const directory of ["client", "server"]) {
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
+
+const patch = spawnSync(process.execPath, [resolve(root, "scripts/patch-r3f-timer.mjs")], {
+  cwd: root,
+  stdio: "inherit",
+});
+if (patch.error) throw patch.error;
+if (patch.status !== 0) process.exit(patch.status ?? 1);
