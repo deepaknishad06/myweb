@@ -96,8 +96,9 @@ The project gallery textures are procedural representations, not screenshots of 
 
 1. Import the repository and set the Vercel root directory to `client`.
 2. Use `npm run build` as the build command and `dist` as the output directory.
-3. Set `VITE_API_BASE_URL` to the public Express API origin, for example `https://api.example.com`.
-4. Confirm the domain and HTTPS, then verify the sitemap, robots file, Open Graph image, and contact form.
+3. Keep npm lifecycle scripts enabled: the client `postinstall` installs Playwright Chromium, which the build uses to prerender routes and generate PNG Open Graph images. `client/vercel.json` installs Chromium's native libraries in Vercel's Amazon Linux build image before npm dependencies.
+4. Set `VITE_API_BASE_URL` to the public Express API origin, for example `https://api.example.com`.
+5. Confirm the domain and HTTPS, then verify the sitemap, robots file, Open Graph image, and contact form.
 
 `client/vercel.json` adds SPA route fallback and security headers. Adjust `connect-src` in its CSP to the exact API hostname before launch rather than leaving the broad HTTPS source.
 
